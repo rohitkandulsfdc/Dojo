@@ -1,0 +1,17 @@
+{
+  "name": "Dojo — Surface Lexicon",
+  "short_name": "Dojo",
+  "description": "Daily practice for executive spoken English, built from your own corrections.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E3A2C",
+  "theme_color": "#0E3A2C",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

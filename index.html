@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dojo — Surface Lexicon</title>
+<meta name="description" content="Daily practice for executive spoken English — your own corrections, drilled until they surface on their own.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E3A2C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dojo">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F3EF; --card:#FFFFFF; --card2:#F7F8F5;
+  --ink:#141815; --dim:#59615B; --faint:#8B938C;
+  --line:rgba(20,30,24,.11); --line2:rgba(20,30,24,.22);
+  --deep:#0E4A38; --deep-on:#FFFFFF;
+  --nat:#0A6B4E; --natbg:rgba(10,107,78,.10);
+  --err:#A8412A; --errbg:rgba(168,65,42,.09);
+  --dep:#8A6407; --depbg:rgba(138,100,7,.10);
+  --shadow:0 1px 2px rgba(20,30,24,.05),0 8px 24px rgba(20,30,24,.05);
+  --ui:'Instrument Sans',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --serif:'Literata',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --pad:18px; --r:14px;
+  --tabh:calc(58px + env(safe-area-inset-bottom));
+}
+html[data-theme="dark"]{
+  --paper:#0C110F; --card:#141B18; --card2:#1A2320;
+  --ink:#E8EEE9; --dim:#95A199; --faint:#6E7A74;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.20);
+  --deep:#6ED3A9; --deep-on:#0A1712;
+  --nat:#6ED3A9; --natbg:rgba(110,211,169,.13);
+  --err:#E59079; --errbg:rgba(229,144,121,.13);
+  --dep:#DFB25F; --depbg:rgba(223,178,95,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:var(--nat)}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#app{max-width:640px;margin:0 auto;padding:0 var(--pad) calc(var(--tabh) + 34px)}
+.view{animation:rise .3s cubic-bezier(.22,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* masthead */
+.top{padding:calc(env(safe-area-inset-top) + 20px) 0 14px}
+.brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+h1.big{font-size:29px;line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:6px 0 0}
+h1.big em{font-style:normal;color:var(--nat)}
+.sub{font-size:14.5px;color:var(--dim);margin:8px 0 0;line-height:1.45}
+
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--faint);
+  margin:26px 0 11px;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card + .card{margin-top:10px}
+
+/* ── THE SIGNATURE: the two-line block ── */
+.pair{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;box-shadow:var(--shadow)}
+.pair + .pair{margin-top:10px}
+.pl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.pl.you{color:var(--err)} .pl.nat{color:var(--nat)}
+.you-line{font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--dim)}
+.nat-line{font-family:var(--serif);font-size:18px;line-height:1.48;font-weight:500;letter-spacing:-.008em}
+.pair hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+.you-line del{text-decoration:line-through;text-decoration-color:var(--err);text-decoration-thickness:1.5px;color:var(--err);opacity:.85}
+.nat-line ins{text-decoration:none;background:var(--natbg);color:var(--nat);border-radius:4px;padding:1px 3px;font-weight:600}
+.pnote{font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--dim);margin-top:11px;
+  padding-top:11px;border-top:1px dashed var(--line2)}
+.ptag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);border:1px solid var(--line);border-radius:99px;padding:3px 9px;margin-top:10px}
+
+/* hero / today */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);
+  display:flex;gap:16px;align-items:center}
+.ring{position:relative;width:84px;height:84px;flex:0 0 84px}
+.ring svg{transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:18px;letter-spacing:-.03em}
+.ring .n span{font-size:9.5px;color:var(--faint)}
+.hx h2{margin:0 0 3px;font-size:16.5px;font-weight:600;letter-spacing:-.015em}
+.hx p{margin:0;font-size:13.5px;color:var(--dim);line-height:1.45}
+.stats{display:flex;gap:8px;margin-top:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.stat b{display:block;font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.stat small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+
+/* buttons */
+.btn{display:block;width:100%;text-align:center;background:var(--deep);color:var(--deep-on);font-weight:600;
+  font-size:15.5px;letter-spacing:-.01em;padding:15px;border-radius:12px;transition:transform .14s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:none;border:1px solid var(--line2);color:var(--ink)}
+.btn.sm{padding:11px;font-size:13.5px}
+.btn:disabled{opacity:.45}
+.btnrow{display:flex;gap:8px;margin-top:10px}
+.btnrow .btn{flex:1}
+
+/* deploy cards */
+.dep{background:var(--depbg);border:1px solid var(--line);border-left:3px solid var(--dep);border-radius:0 12px 12px 0;padding:14px;margin-bottom:9px}
+.dep .ph{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.dep .wh{font-size:13px;color:var(--dim);margin-top:5px;line-height:1.45}
+.dep .row{display:flex;gap:8px;align-items:center;margin-top:11px}
+.dep .used{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.08em;white-space:nowrap}
+.mini{border:1px solid var(--line2);border-radius:99px;padding:7px 13px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.mini.on{background:var(--dep);color:var(--paper);border-color:var(--dep)}
+
+/* list rows */
+.row-btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.row-btn .t{font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.row-btn .d{font-size:13px;color:var(--dim);margin-top:4px;line-height:1.45}
+.row-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.count{font-family:var(--mono);font-size:11px;color:var(--faint);flex-shrink:0}
+.bar{height:5px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--nat);border-radius:4px;transition:width .5s cubic-bezier(.22,.9,.3,1)}
+
+/* session */
+.prog{display:flex;gap:3px;margin:calc(env(safe-area-inset-top) + 16px) 0 18px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.prog i.done{background:var(--nat)} .prog i.now{background:var(--dep)}
+.qkind{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center}
+.qkind button{color:var(--faint);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.cue{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.cue .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.cue .txt{font-family:var(--serif);font-size:20px;line-height:1.42;letter-spacing:-.015em}
+.cue .txt.small{font-size:17px}
+.cue .hint{font-size:13.5px;color:var(--dim);margin-top:12px;line-height:1.45}
+.blank{display:inline-block;min-width:96px;border-bottom:2px solid var(--dep);vertical-align:baseline}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;margin-bottom:8px;font-size:15px;line-height:1.42;font-family:var(--serif);transition:.15s;box-shadow:var(--shadow)}
+.choice.right{border-color:var(--nat);background:var(--natbg)}
+.choice.wrong{border-color:var(--err);background:var(--errbg)}
+.choice:disabled{cursor:default}
+.verdict{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:2px 0 10px}
+.verdict.ok{color:var(--nat)} .verdict.no{color:var(--err)}
+.answerbox{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:12px;color:var(--ink);
+  padding:13px;font-family:var(--serif);font-size:16.5px;line-height:1.5;resize:vertical;min-height:82px}
+.answerbox::placeholder{color:var(--faint)}
+.grade{display:flex;gap:8px;margin-top:12px}
+.grade button{flex:1;border:1px solid var(--line2);border-radius:11px;padding:14px 4px;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--card)}
+.grade .g0{color:var(--err);border-color:var(--err)}
+.grade .g2{color:var(--nat);border-color:var(--nat)}
+.speakrow{display:flex;gap:8px;align-items:center;margin-top:12px}
+.iconbtn{border:1px solid var(--line2);border-radius:11px;padding:11px 14px;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--card)}
+.iconbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn.rec{background:var(--err);color:#fff;border-color:var(--err);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.62}}
+.heard{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:10px;line-height:1.55;
+  background:var(--card2);border-radius:10px;padding:11px}
+.heard b{color:var(--ink)}
+
+/* lexicon detail */
+.phrase-big{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.03em;line-height:1.18;margin:6px 0 12px}
+.kv{border-top:1px solid var(--line)}
+.kv div{border-bottom:1px solid var(--line);padding:12px 0}
+.kv dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+.kv dd{margin:0;font-size:15.5px;line-height:1.5}
+.kv dd.ex{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--nat)}
+.stars{display:flex;gap:6px;margin-top:4px}
+.stars button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);font-family:var(--mono);font-size:13px;background:var(--card)}
+.stars button.on{background:var(--nat);color:var(--paper);border-color:var(--nat);font-weight:600}
+.pill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--dim)}
+
+/* charts */
+.hbar{margin-bottom:11px}
+.hbar .lb{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+.hbar .lb b{font-family:var(--mono);font-size:11.5px;color:var(--faint);font-weight:400}
+.hbar .tr{height:8px;background:var(--line);border-radius:5px;overflow:hidden}
+.hbar .tr i{display:block;height:100%;background:var(--nat);border-radius:5px}
+.hbar.weak .tr i{background:var(--err)}
+
+.search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);
+  padding:13px 15px;font-size:15px;font-family:var(--ui);box-shadow:var(--shadow)}
+.search::placeholder{color:var(--faint)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line2);border-radius:99px;padding:7px 13px;font-size:12.5px;background:var(--card)}
+.chip.sel{background:var(--deep);color:var(--deep-on);border-color:var(--deep);font-weight:500}
+.empty{text-align:center;padding:42px 18px;color:var(--faint)}
+.empty .big{font-size:18px;color:var(--dim);font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.empty p{font-size:14px;line-height:1.5;margin:0}
+.note{font-size:13px;color:var(--dim);line-height:1.55}
+hr.sep{border:none;border-top:1px solid var(--line);margin:24px 0}
+.back{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  padding:calc(env(safe-area-inset-top) + 16px) 0 10px;display:inline-block}
+.paste{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:12px;color:var(--ink);
+  padding:12px;font-family:var(--mono);font-size:12px;line-height:1.5;min-height:120px;resize:vertical}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);display:flex}
+.tab{flex:1;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--faint);position:relative}
+.tab.on{color:var(--nat)}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab span{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase}
+.tab .pip{position:absolute;top:5px;right:calc(50% - 19px);min-width:16px;height:16px;border-radius:9px;
+  background:var(--dep);color:var(--paper);font-family:var(--mono);font-size:9.5px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + 14px);background:var(--ink);
+  color:var(--paper);padding:11px 18px;border-radius:99px;font-size:13.5px;z-index:99;animation:rise .22s both;
+  box-shadow:0 8px 28px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<script>
+/* ═══════════════ DOJO DATA ═══════════════
+   Source: DOJO workbook — Surface Lexicon + dated refinement sheets.
+   To add a new sheet later: either paste it in-app (More → Add from sheet),
+   or append objects to CORR below. Fields:
+     y = what you said · n = the natural version · p = the pattern note
+     f = family key (see FAM) · d = source label, e.g. '3 Sep'
+   ═══════════════════════════════════════ */
+
+const FAM = {
+  prep: { name: "Prepositions", long: "Prepositions & particles", note: "The wrong little word after the verb. Learn the verb and its preposition as one unit, never separately." },
+  article: { name: "Articles", long: "Articles & countability", note: "A, the, or nothing — plus mass nouns that should not be counted. Small words, loud signal." },
+  fixed: { name: "Fixed expressions", long: "Fixed expressions", note: "Expressions native speakers store whole. You cannot assemble these from grammar; you install them." },
+  word: { name: "Word choice", long: "Word choice", note: "The idea was right, the word was near-miss. Precision here is what makes speech sound senior." },
+  tense: { name: "Verb & tense", long: "Verb form & tense", note: "Verb forms and time. Mostly present perfect, simple present, and one dead giveaway comparative." },
+  concise: { name: "Compression", long: "Compression", note: "You said it twice, or in nine words where four would land harder." },
+  active: { name: "Directness", long: "Directness", note: "Say the thing. Lead with the point, use the strong verb, put the consequence in plain words." },
+  register: { name: "Register", long: "Register & tone", note: "Right meaning, wrong altitude — too formal, too dramatic, or too absolute for the room." },
+  structure: { name: "Structure", long: "Sentence structure", note: "The scaffolding of a sentence: parallel verbs, if/then, both X and Y, where the modifier sits." },
+};
+
+/* 20 executive phrases to move from passive to active use. */
+const LEX = [
+  { p:"At the heart of it…",
+    m:"Strip away complexity and state the core issue.",
+    u:"When a discussion is getting detailed and you want to refocus on the real problem.",
+    e:"At the heart of it, this is less of a tooling problem and more of an adoption problem.",
+    fn:"Simplify / Core issue" },
+  { p:"The way I see it…",
+    m:"Introduce your perspective without sounding absolute.",
+    u:"When giving an opinion or recommendation to leaders or peers.",
+    e:"The way I see it, we have an opportunity to solve this once at the platform level.",
+    fn:"Perspective" },
+  { p:"There are two sides to this.",
+    m:"Acknowledge competing considerations before giving your view.",
+    u:"When balancing cost, people, risk, speed, or capability.",
+    e:"There are two sides to this — the immediate cost saving and the capability we may lose.",
+    fn:"Balance" },
+  { p:"That's where it gets interesting.",
+    m:"Move from the obvious point to the deeper insight.",
+    u:"When explaining why an idea becomes more valuable beyond the first use case.",
+    e:"Automation itself isn't particularly difficult. That's where it gets interesting — once we connect the systems and add an intelligence layer.",
+    fn:"Insight / Transition" },
+  { p:"This opens up…",
+    m:"Show the broader opportunity created by a decision or capability.",
+    u:"When discussing innovation, platforms, AI, integrations, or future use cases.",
+    e:"If we get this architecture right, this opens up a much broader set of use cases.",
+    fn:"Expansion" },
+  { p:"The bigger question is…",
+    m:"Elevate a tactical discussion into a strategic one.",
+    u:"When you want the room to consider the longer-term or more important decision.",
+    e:"The bigger question is whether we want to solve this as a one-off use case or as a reusable capability.",
+    fn:"Strategic Elevation" },
+  { p:"I wouldn't look at this in isolation.",
+    m:"Connect one issue to the wider operating model or system.",
+    u:"When a problem has dependencies or wider organisational implications.",
+    e:"I wouldn't look at this in isolation. It ties directly into how we want our operating model to evolve.",
+    fn:"Systems Thinking" },
+  { p:"We may be solving the wrong problem.",
+    m:"Challenge the current approach without being unnecessarily confrontational.",
+    u:"When the proposed solution addresses symptoms rather than the underlying issue.",
+    e:"We may be solving the wrong problem if we focus purely on adding more people rather than fixing the workflow.",
+    fn:"Challenge / Reframe" },
+  { p:"There's a lot more we can unlock here.",
+    m:"Signal additional value beyond the immediate use case.",
+    u:"When a pilot or initial capability could expand into something larger.",
+    e:"The initial use case is fairly simple, but there's a lot more we can unlock here once Salesforce and Slack are connected.",
+    fn:"Opportunity" },
+  { p:"I'm trying to connect the dots.",
+    m:"Explain that you are synthesising information across areas.",
+    u:"When thinking aloud across teams, data, systems, or priorities.",
+    e:"I'm trying to connect the dots between what Sales needs, what Delivery is seeing, and what the data is telling us.",
+    fn:"Synthesis" },
+  { p:"For me, the litmus test is…",
+    m:"Define the decisive test for whether something is genuinely successful.",
+    u:"When setting success criteria or evaluating a solution.",
+    e:"For me, the litmus test is whether people actually use it without needing someone to constantly drive adoption.",
+    fn:"Decision Standard" },
+  { p:"We need to draw a line between…",
+    m:"Create a clear boundary between responsibilities, scope, or controls.",
+    u:"When discussing governance, ownership, AI boundaries, or accountability.",
+    e:"We need to draw a line between what AI can recommend and what still requires human approval.",
+    fn:"Governance / Boundary" },
+  { p:"I don't think we need to boil the ocean.",
+    m:"Avoid trying to solve everything at once.",
+    u:"When a proposal is becoming too broad or overengineered.",
+    e:"I don't think we need to boil the ocean. Let's prove this with one squad first.",
+    fn:"Focus / Prioritisation" },
+  { p:"Let's not lose sight of…",
+    m:"Bring a conversation back to its original objective.",
+    u:"When discussion is drifting into details or secondary concerns.",
+    e:"Let's not lose sight of what we're ultimately trying to achieve here — better visibility and faster decisions.",
+    fn:"Refocus" },
+  { p:"That gives us a good foundation to build on.",
+    m:"Recognise progress and frame it as a base for the next step.",
+    u:"After a pilot, first implementation, experiment, or early success.",
+    e:"The POC has already proved the integration works. That gives us a good foundation to build on.",
+    fn:"Foundation / Momentum" },
+  { p:"I'd be careful about…",
+    m:"Raise a concern in a measured, executive way.",
+    u:"When warning about risk without sounding negative or blocking.",
+    e:"I'd be careful about automating that decision completely because there are still governance implications.",
+    fn:"Risk / Caution" },
+  { p:"There's a trade-off here.",
+    m:"Acknowledge that improving one dimension may cost another.",
+    u:"When balancing speed, control, quality, cost, or flexibility.",
+    e:"There's a trade-off here between speed and the amount of control we want to retain.",
+    fn:"Trade-off" },
+  { p:"We can take a pragmatic view.",
+    m:"Recommend a practical path instead of overengineering.",
+    u:"When you want to sequence controls or implementation sensibly.",
+    e:"We can take a pragmatic view — get the controls that matter in place first and mature the rest over time.",
+    fn:"Pragmatism" },
+  { p:"Where I'm leaning is…",
+    m:"Express a current preference while leaving room for discussion.",
+    u:"When thinking aloud before a final decision.",
+    e:"Where I'm leaning is to keep the orchestration layer separate rather than putting everything into Apps Script.",
+    fn:"Recommendation" },
+  { p:"If we get this right…",
+    m:"Frame the broader impact and future upside.",
+    u:"When closing a proposal or inspiring confidence in a strategic direction.",
+    e:"If we get this right, we're not just solving this one problem — we're creating a capability the rest of the organisation can build on.",
+    fn:"Vision / Impact" },
+];
+
+/* 151 refinements captured from your own speaking practice. */
+const CORR = [
+  { y:"the person's action is speaking louder than their words",
+    n:"Actions speak louder than words.",
+    p:"Use the established expression directly.", f:"fixed", d:"19 Aug" },
+  { y:"Trust… isn't something that solidifies in a single instance",
+    n:"Trust isn't built in a single moment.",
+    p:"Prefer built over solidifies in everyday speech.", f:"word", d:"19 Aug" },
+  { y:"requires multiple instance of a recurring pattern",
+    n:"It develops through consistent behaviour over time.",
+    p:"Recurring pattern → consistency / consistent behaviour.", f:"word", d:"19 Aug" },
+  { y:"Trust building is a skill that if someone knows how to do it, they will go long in that journey and career",
+    n:"Knowing how to build trust can take you a long way in your career.",
+    p:"Take you a long way is a useful natural phrase.", f:"fixed", d:"19 Aug" },
+  { y:"that is the skill that gives them immense opportunities",
+    n:"That skill can open a lot of doors.",
+    p:"Give immense opportunities → open doors.", f:"fixed", d:"19 Aug" },
+  { y:"A person may be trusted if they have shown the same behavior for multiple times",
+    n:"People trust someone who shows consistent behaviour over time.",
+    p:"For multiple times → over time / repeatedly.", f:"word", d:"19 Aug" },
+  { y:"trust… helps solidifies the relationship between people",
+    n:"Trust strengthens relationships.",
+    p:"Compress the idea. One strong verb is enough.", f:"word", d:"19 Aug" },
+  { y:"people will be able to trust on them",
+    n:"People will be able to trust them.",
+    p:"You trust someone, not trust on someone.", f:"prep", d:"19 Aug" },
+  { y:"able to be vulnerable in front of them",
+    n:"They feel safe being vulnerable around them.",
+    p:"Vulnerable around someone sounds more natural.", f:"prep", d:"19 Aug" },
+  { y:"trust gives you many… brings you many opportunities",
+    n:"Trust opens doors.",
+    p:"Shorter, stronger, easier to say.", f:"concise", d:"19 Aug" },
+  { y:"Ambition is healthy, but it's not always healthy.",
+    n:"Ambition is good, but it can go too far.",
+    p:"Avoid repeating the same word to express contrast.", f:"concise", d:"19 Aug" },
+  { y:"A person who has ambitious needs to understand…",
+    n:"Ambitious people need to get their priorities right.",
+    p:"Has ambitious → is ambitious / ambitious people.", f:"tense", d:"19 Aug" },
+  { y:"it is important to have a fine balance",
+    n:"It's important to strike the right balance.",
+    p:"Useful phrase: strike the right balance.", f:"fixed", d:"19 Aug" },
+  { y:"extreme ambition can sometimes cause a problem…",
+    n:"Taking ambition too far can damage your relationships.",
+    p:"Taking something too far is natural spoken English.", f:"fixed", d:"19 Aug" },
+  { y:"Ambition should not be something that is costing you health.",
+    n:"Ambition shouldn't come at the cost of your health.",
+    p:"Excellent reusable phrase: come at the cost of…", f:"fixed", d:"19 Aug" },
+  { y:"It should always run parallel to your health goal.",
+    n:"Your ambition and wellbeing should go hand in hand.",
+    p:"Run parallel → go hand in hand in conversation.", f:"structure", d:"19 Aug" },
+  { y:"they are solely focused on their ambition",
+    n:"They become so focused on ambition that they neglect their relationships.",
+    p:"Use so X that Y to express cause/effect naturally.", f:"structure", d:"19 Aug" },
+  { y:"ambition without your loved ones is not a good goal to pursue",
+    n:"Success isn't worth much if it comes at the cost of your loved ones.",
+    p:"State the insight rather than explaining around it.", f:"active", d:"19 Aug" },
+  { y:"there were many kind of work that were repetitive…",
+    n:"A lot of work is repetitive, and people don't enjoy it.",
+    p:"Many kinds of work is correct, but a lot of work is easier spoken.", f:"word", d:"19 Aug" },
+  { y:"can now be deleted to AI",
+    n:"We can now offload that work to AI.",
+    p:"Offload is exactly the word you were looking for.", f:"word", d:"19 Aug" },
+  { y:"human beings can now do a high value work",
+    n:"People can focus on higher-value work.",
+    p:"No article: not a high-value work.", f:"article", d:"19 Aug" },
+  { y:"They are meant as a social animal.",
+    n:"We're social creatures.",
+    p:"Natural fixed expression.", f:"fixed", d:"19 Aug" },
+  { y:"repetitive… work has been done by AI",
+    n:"AI can handle the tedious, repetitive work.",
+    p:"Handle works naturally for tasks/workloads.", f:"word", d:"19 Aug" },
+  { y:"Something that is repetitive will no more be called as work.",
+    n:"Repetitive work will increasingly become an automation opportunity.",
+    p:"Called as → usually just called; here, reframe completely.", f:"tense", d:"19 Aug" },
+  { y:"work that can be easily done by AI… will be called as an AI use case",
+    n:"If AI can do it easily, it becomes an automation opportunity rather than human work.",
+    p:"Strong If X, then Y structure.", f:"structure", d:"19 Aug" },
+  { y:"the work would be now shifted to a proper human relationship",
+    n:"Work will shift towards human interaction and relationships.",
+    p:"Would be now shifted → will shift.", f:"tense", d:"19 Aug" },
+  { y:"a person will be now focusing on strengthening the relationship and in that person's skill",
+    n:"People will focus on building relationships and developing their skills.",
+    p:"Use parallel verbs: building + developing.", f:"structure", d:"19 Aug" },
+  { y:"work would revolve around the human skill",
+    n:"Work will increasingly centre on human skills.",
+    p:"Centre on is cleaner here than revolve around.", f:"concise", d:"19 Aug" },
+  { y:"Everything… repetitive and low level… can now easily perform by AI.",
+    n:"AI can take over repetitive, low-value tasks.",
+    p:"Prefer active voice: AI can take over…", f:"active", d:"19 Aug" },
+  { y:"The meaning of work in an era is completely different.",
+    n:"The definition of work is shifting.",
+    p:"Strong executive-style phrasing.", f:"register", d:"19 Aug" },
+  { y:"the world could now revolve around interpersonal skills…",
+    n:"Human work will increasingly revolve around people skills—communication, stakeholder management, marketing and sales.",
+    p:"State the category first, then examples.", f:"structure", d:"19 Aug" },
+  { y:"This will be a high value work that now people will start enjoying.",
+    n:"That creates more meaningful, higher-value work.",
+    p:"Meaningful work often sounds better than high-value work.", f:"word", d:"19 Aug" },
+  { y:"high level integrated work will be now called as human work",
+    n:"Complex, human-centred work will become more valuable.",
+    p:"Human-centred work captures the idea naturally.", f:"word", d:"19 Aug" },
+  { y:"This is a clear differentiator in the AI era.",
+    n:"That's the key distinction in the AI era.",
+    p:"Differentiator is valid, but key distinction sounds more natural here.", f:"word", d:"19 Aug" },
+  { y:"One thing that I recently noticed and I'm trying to take as the attention to the day.",
+    n:"One skill I've recently started focusing on is attention to detail.",
+    p:"Lead with the idea directly.", f:"active", d:"20 Aug" },
+  { y:"there was definitely an area of improvement on the skill",
+    n:"It was definitely an area I needed to improve.",
+    p:"Area of improvement → area I needed to improve.", f:"concise", d:"20 Aug" },
+  { y:"when I am consciously upskilling on attention to detail",
+    n:"As I consciously work on my attention to detail…",
+    p:"You work on a skill; you don't usually upskill on it.", f:"prep", d:"20 Aug" },
+  { y:"it is changing the way I'm working",
+    n:"It's changing the way I work.",
+    p:"Prefer simple present structure over progressive when possible.", f:"tense", d:"20 Aug" },
+  { y:"before I pick any work",
+    n:"Before I start any task…",
+    p:"Pick any work → start a task / take on a task.", f:"word", d:"20 Aug" },
+  { y:"I ensure that I'm understanding the task",
+    n:"I make sure I understand the task first.",
+    p:"Avoid I'm ensuring that I'm…. Use I make sure I… or just I….", f:"concise", d:"20 Aug" },
+  { y:"Previously, I used to quickly jump on solving the problem.",
+    n:"Previously, I would jump straight into solving the problem.",
+    p:"Natural phrase: jump straight into.", f:"fixed", d:"20 Aug" },
+  { y:"The attention to detail was missing.",
+    n:"I wasn't paying enough attention to the details.",
+    p:"More conversational and personal.", f:"register", d:"20 Aug" },
+  { y:"I'm ensuring that I first go in detail",
+    n:"I first dig into the details.",
+    p:"Strong phrase: dig into the details.", f:"fixed", d:"20 Aug" },
+  { y:"understand what this is about, and then take action",
+    n:"I understand the problem first, then act.",
+    p:"Compress the sentence.", f:"concise", d:"20 Aug" },
+  { y:"This is improving my solutions, improving my outputs.",
+    n:"That's improving both my thinking and the quality of my output.",
+    p:"Avoid repeating the same verb unnecessarily.", f:"concise", d:"20 Aug" },
+  { y:"I'm actually getting the compliments from my peers",
+    n:"I'm getting positive feedback from my peers.",
+    p:"Getting compliments is valid, but getting positive feedback fits work better.", f:"word", d:"20 Aug" },
+  { y:"how am I now able to understand things that are easy to overlook",
+    n:"They've noticed that I'm catching things that are easy to overlook.",
+    p:"Useful phrase: catch things others overlook.", f:"fixed", d:"20 Aug" },
+  { y:"this is only because of attention to detail",
+    n:"That improvement has come from paying closer attention to detail.",
+    p:"Avoid ending with a vague this is because of….", f:"register", d:"20 Aug" },
+  { y:"One skill that I am deliberately working upon is attention to detail.",
+    n:"One skill I'm deliberately working on is attention to detail.",
+    p:"Work on, not work upon in natural speech.", f:"prep", d:"20 Aug" },
+  { y:"Attention to detail is such a powerful skill that is now having a positive impact on every work that I do.",
+    n:"Attention to detail is having a positive impact on almost everything I do.",
+    p:"Every work → everything I do / every task.", f:"article", d:"20 Aug" },
+  { y:"I'm now able to go into the nuance of the things which people often overlook.",
+    n:"I'm now able to notice nuances that people often overlook.",
+    p:"You notice nuances, rather than go into the nuance.", f:"word", d:"20 Aug" },
+  { y:"I'm not rushing on solving the problem",
+    n:"I'm not rushing to solve the problem.",
+    p:"Correct construction: rush to do something.", f:"prep", d:"20 Aug" },
+  { y:"but rather spending time in understanding the problem",
+    n:"Instead, I spend time understanding the problem first.",
+    p:"No in needed: spend time understanding.", f:"prep", d:"20 Aug" },
+  { y:"what is expected from you",
+    n:"what's expected of me",
+    p:"Fixed phrase: expected of someone.", f:"prep", d:"20 Aug" },
+  { y:"and then deliver",
+    n:"and then deliver the right solution.",
+    p:"Complete the thought; deliver alone can feel unfinished.", f:"concise", d:"20 Aug" },
+  { y:"This is how I found impact on everything that I'm doing",
+    n:"That change is improving how I approach almost everything I do.",
+    p:"Found impact on is unnatural; use has improved / is affecting.", f:"prep", d:"20 Aug" },
+  { y:"in my professional as well as personal life",
+    n:"in both my professional and personal life.",
+    p:"Cleaner paired structure: both X and Y.", f:"concise", d:"20 Aug" },
+  { y:"I definitely won't deny the fear.",
+    n:"I wouldn't dismiss that fear. It's real.",
+    p:"Dismiss the fear/concern is a natural leadership phrase.", f:"fixed", d:"24 Aug" },
+  { y:"all the grunt level as well as the intelligent work that is repetitive",
+    n:"AI is automating both routine work and increasingly complex repetitive work.",
+    p:"Avoid stacking adjectives; group the idea cleanly.", f:"concise", d:"24 Aug" },
+  { y:"treating it as a AI thought partner rather than the threat",
+    n:"Treat AI as a thought partner rather than a threat.",
+    p:"A threat, not the threat, unless previously specified.", f:"article", d:"24 Aug" },
+  { y:"only these people would survive in this tech industry",
+    n:"People who learn to work with AI will be better positioned to thrive.",
+    p:"Avoid unnecessarily absolute language like only these people will survive.", f:"register", d:"24 Aug" },
+  { y:"it is making the intelligent work also automated",
+    n:"AI is starting to automate more cognitive work as well.",
+    p:"Useful phrase: cognitive work.", f:"fixed", d:"24 Aug" },
+  { y:"people have to now move more faster",
+    n:"People need to adapt faster.",
+    p:"Never more faster. Use faster.", f:"tense", d:"24 Aug" },
+  { y:"it is humanly impossible to be across everything",
+    n:"It's impossible to keep up with everything.",
+    p:"Be across everything is valid in some contexts, but keep up with everything is more universal.", f:"fixed", d:"24 Aug" },
+  { y:"things are changing at rapid pace",
+    n:"Things are changing at a rapid pace.",
+    p:"Fixed phrase: at a rapid pace.", f:"article", d:"24 Aug" },
+  { y:"put extra efforts to catch up with it",
+    n:"Put in extra effort to keep up.",
+    p:"Put in effort, not put efforts.", f:"prep", d:"24 Aug" },
+  { y:"people were confined to a particular domain",
+    n:"People often stayed within one domain or technology.",
+    p:"Stay within sounds less restrictive than confined when neutral.", f:"prep", d:"24 Aug" },
+  { y:"They should not confine themselves on the things that they know.",
+    n:"They shouldn't limit themselves to what they already know.",
+    p:"Fixed structure: limit yourself to.", f:"prep", d:"24 Aug" },
+  { y:"They should now seek learning and different things",
+    n:"They need to stay curious and keep learning new things.",
+    p:"Strong natural phrase: stay curious.", f:"fixed", d:"24 Aug" },
+  { y:"This opens up a door for opportunities",
+    n:"This opens the door to new opportunities.",
+    p:"Fixed phrase: open the door to.", f:"prep", d:"24 Aug" },
+  { y:"the person never got a chance to self learn",
+    n:"They never had the time or opportunity to learn it themselves.",
+    p:"Self-learn is understandable but unnatural here.", f:"word", d:"24 Aug" },
+  { y:"grab the opportunity",
+    n:"Take the opportunity.",
+    p:"Take an opportunity is more natural; grab adds urgency.", f:"register", d:"24 Aug" },
+  { y:"democratization of technology",
+    n:"AI is lowering the barrier to learning new technologies.",
+    p:"Democratization is valid, but this is clearer conversationally.", f:"word", d:"24 Aug" },
+  { y:"solve the problem of different field",
+    n:"Solve problems outside their usual domain.",
+    p:"Useful phrase: outside your usual domain.", f:"fixed", d:"24 Aug" },
+  { y:"implement a project altogether on a different language",
+    n:"Build a project using a completely different language.",
+    p:"Projects are built using/in a language, not on a language.", f:"prep", d:"24 Aug" },
+  { y:"the learning curve was more",
+    n:"The learning curve was steep.",
+    p:"Fixed phrase: a steep learning curve.", f:"fixed", d:"24 Aug" },
+  { y:"a totally different tech stack and that too successfully",
+    n:"He successfully delivered it using a completely different tech stack.",
+    p:"Put the success into the main verb.", f:"active", d:"24 Aug" },
+  { y:"when a person comes to us with insecurity and also fear of future",
+    n:"When someone comes to me worried about their future…",
+    p:"Replace abstract nouns with simple emotional language.", f:"register", d:"24 Aug" },
+  { y:"showcase that person, the work that they do",
+    n:"I show them how their current work could be done differently with AI.",
+    p:"Showcase someone means present/display them, not explain something to them.", f:"word", d:"24 Aug" },
+  { y:"low level execution can be taken care by the machine",
+    n:"AI can take care of the low-level execution.",
+    p:"Fixed phrase: taken care of by.", f:"prep", d:"24 Aug" },
+  { y:"think on solving more problems",
+    n:"Focus on solving more meaningful problems.",
+    p:"Think about / focus on solving, not think on solving.", f:"prep", d:"24 Aug" },
+  { y:"confine to a single technology domain",
+    n:"Be limited to a single technology or domain.",
+    p:"Confine usually needs be confined to.", f:"prep", d:"24 Aug" },
+  { y:"The sky has opened up for them.",
+    n:"Their options have expanded dramatically.",
+    p:"Keep metaphor if desired, but use it only once.", f:"register", d:"24 Aug" },
+  { y:"AI has opened up a barrage of opportunities.",
+    n:"AI has opened up a huge range of opportunities.",
+    p:"Barrage usually suggests something overwhelming/negative.", f:"word", d:"24 Aug" },
+  { y:"that transition has been shortened",
+    n:"AI has dramatically shortened the learning curve.",
+    p:"More specific: explain exactly what was shortened.", f:"active", d:"24 Aug" },
+  { y:"expand your pipeline of the problem solving cases",
+    n:"You get to work on a wider range of problems.",
+    p:"Avoid corporate nouns when a simple verb works.", f:"concise", d:"24 Aug" },
+  { y:"augment AI and then amplify our strengths",
+    n:"Use AI to amplify what we already do well.",
+    p:"Humans use AI; we don't augment AI in this context.", f:"word", d:"24 Aug" },
+  { y:"confined into your technology and domain",
+    n:"Limited to your existing technology or domain.",
+    p:"Confined to, never confined into.", f:"prep", d:"24 Aug" },
+  { y:"different problem statements",
+    n:"Different kinds of problems.",
+    p:"Problem statements is formal/product language; use problems conversationally.", f:"register", d:"24 Aug" },
+  { y:"AI has brought you more work",
+    n:"AI has expanded the kind of work you can take on.",
+    p:"More work can sound like increased workload.", f:"word", d:"24 Aug" },
+  { y:"I can't be rosy with my perspective.",
+    n:"I don't want to paint an overly rosy picture.",
+    p:"Excellent reusable phrase: paint a rosy picture.", f:"fixed", d:"24 Aug" },
+  { y:"there are some set of jobs",
+    n:"There are certain types of jobs…",
+    p:"Some set of → certain types of.", f:"word", d:"24 Aug" },
+  { y:"jobs are completely getting obliterated",
+    n:"Some roles are being automated away.",
+    p:"Obliterated is dramatic; automated away is sharper.", f:"word", d:"24 Aug" },
+  { y:"AI agent that does the work for them",
+    n:"AI agents can now perform much of that work end to end.",
+    p:"Useful phrase: end to end.", f:"fixed", d:"24 Aug" },
+  { y:"these jobs are at threat",
+    n:"These jobs are at risk.",
+    p:"Fixed phrase: at risk, not at threat.", f:"fixed", d:"24 Aug" },
+  { y:"adapt, upscale",
+    n:"Adapt and upskill.",
+    p:"Correct word: upskill, not upscale.", f:"word", d:"24 Aug" },
+  { y:"double down their efforts",
+    n:"Double down on their efforts.",
+    p:"Fixed phrase: double down on.", f:"prep", d:"24 Aug" },
+  { y:"since last many decades",
+    n:"For decades.",
+    p:"Much simpler.", f:"concise", d:"24 Aug" },
+  { y:"to something that requires a human interaction",
+    n:"Into work that relies more on human judgment or interaction.",
+    p:"Add judgment; not every future role is people-facing.", f:"active", d:"24 Aug" },
+  { y:"responsibility largely lies on the employee than the employer",
+    n:"The responsibility lies more with the employee than the employer.",
+    p:"Fixed phrase: lies with.", f:"prep", d:"24 Aug" },
+  { y:"employer on a moral ground should also have a responsibility",
+    n:"Employers also have a moral responsibility to support that transition.",
+    p:"Cleaner noun structure.", f:"concise", d:"24 Aug" },
+  { y:"it's the individual responsibility to bear",
+    n:"Ultimately, the individual has to take ownership.",
+    p:"Very useful leadership phrase: take ownership.", f:"fixed", d:"24 Aug" },
+  { y:"not everyone's cup of tea to be an entrepreneur",
+    n:"Entrepreneurship isn't for everyone.",
+    p:"Cleaner and stronger.", f:"concise", d:"24 Aug" },
+  { y:"where these people can be pulled into",
+    n:"New roles that people can transition into.",
+    p:"Transition into is more natural than be pulled into.", f:"prep", d:"24 Aug" },
+  { y:"this is kind of black box to everyone",
+    n:"The future is still a bit of a black box.",
+    p:"Fixed phrase: a black box.", f:"fixed", d:"24 Aug" },
+  { y:"no one is right now sure on how the future would prevail",
+    n:"No one really knows how this will play out.",
+    p:"Excellent conversational phrase: how this will play out.", f:"fixed", d:"24 Aug" },
+  { y:"not be oblivious to things that's happening around",
+    n:"Don't be oblivious to what's happening around you.",
+    p:"Or more positive: Stay aware of what's changing around you.", f:"register", d:"24 Aug" },
+  { y:"see where is your calling",
+    n:"Figure out what genuinely interests you.",
+    p:"More natural and less grandiose.", f:"register", d:"24 Aug" },
+  { y:"technology stack and tools emerging out of AI",
+    n:"New AI tools and technology stacks are emerging quickly.",
+    p:"Emerging from AI is cleaner than out of AI.", f:"concise", d:"24 Aug" },
+  { y:"close to your heart",
+    n:"Something you're genuinely interested in.",
+    p:"Close to your heart works, but is emotionally stronger.", f:"register", d:"24 Aug" },
+  { y:"tech on which we are working since long time",
+    n:"The technologies we've been working with for years.",
+    p:"Present perfect for continuing duration.", f:"tense", d:"24 Aug" },
+  { y:"authenticated sources",
+    n:"Trusted or reliable sources.",
+    p:"Authenticated is a security term, not credibility.", f:"word", d:"24 Aug" },
+  { y:"go deep dive into actually building those agent",
+    n:"Then go deeper and actually build an agent.",
+    p:"Not go deep dive; say do a deep dive or go deeper.", f:"prep", d:"24 Aug" },
+  { y:"that would be as a hands on for them",
+    n:"That gives them hands-on experience.",
+    p:"Fixed phrase: hands-on experience.", f:"fixed", d:"24 Aug" },
+  { y:"reinforce their learning and strengthen their lessons",
+    n:"That helps make the learning stick.",
+    p:"Avoid saying the same thing twice.", f:"concise", d:"24 Aug" },
+  { y:"someone who is not impressing AI",
+    n:"Someone who isn't embracing AI.",
+    p:"Correct word: embracing.", f:"word", d:"24 Aug" },
+  { y:"bogged down by a single user",
+    n:"Held back by someone who refuses to adapt.",
+    p:"User is too technical for an employee/person.", f:"word", d:"24 Aug" },
+  { y:"The lab will definitely change.",
+    n:"The person will need to change.",
+    p:"Clear transcription error; meaning is evident from context.", f:"word", d:"24 Aug" },
+  { y:"where people's mindset gets changed",
+    n:"Create an environment that encourages people to change their mindset.",
+    p:"People change their mindset; the mindset isn't passively got changed.", f:"active", d:"24 Aug" },
+  { y:"if someone's mindset is rigid",
+    n:"If someone is unwilling to change…",
+    p:"Describe the person/behaviour rather than an abstract rigid mindset.", f:"active", d:"24 Aug" },
+  { y:"difficult for us to change the mindset of that person",
+    n:"There's only so much we can do if the person isn't willing to change.",
+    p:"Excellent executive phrase: there's only so much we can do.", f:"fixed", d:"24 Aug" },
+  { y:"asking the permission to take a sick leave",
+    n:"asking for permission to take sick leave",
+    p:"Say ask for permission, not ask the permission.", f:"prep", d:"27 Aug" },
+  { y:"if a person is applying a sick leave",
+    n:"if someone takes sick leave",
+    p:"Use take sick leave, not apply a sick leave.", f:"word", d:"27 Aug" },
+  { y:"more than three days consecutively",
+    n:"more than three consecutive days",
+    p:"Cleaner adjective order.", f:"concise", d:"27 Aug" },
+  { y:"while we sketch this policy a half a decade back",
+    n:"When we introduced this policy five years ago…",
+    p:"Introduce / put a policy in place are natural business phrases.", f:"fixed", d:"27 Aug" },
+  { y:"the rationale was quite different compared to now",
+    n:"The rationale made more sense at the time than it does today.",
+    p:"Strong comparison structure.", f:"structure", d:"27 Aug" },
+  { y:"these are the small things that can affect the morale and the culture",
+    n:"Small policies like this can have a big impact on morale and culture.",
+    p:"Make the contrast more punchy: small thing, big impact.", f:"active", d:"27 Aug" },
+  { y:"they are being judged, and they're not being trusted",
+    n:"Employees may feel judged or mistrusted.",
+    p:"Compress two clauses into precise adjectives.", f:"concise", d:"27 Aug" },
+  { y:"asking them for a proof",
+    n:"asking them for proof",
+    p:"Proof is usually uncountable here.", f:"article", d:"27 Aug" },
+  { y:"this particular workplace policy needs to be discarded",
+    n:"This policy needs to change.",
+    p:"Use the simplest strong verb.", f:"word", d:"27 Aug" },
+  { y:"put sufficient trust on them",
+    n:"place more trust in them",
+    p:"Fixed phrase: place trust in someone.", f:"fixed", d:"27 Aug" },
+  { y:"we saw a couple of instances where this can be abused",
+    n:"We've seen a few cases where the policy was abused.",
+    p:"Present perfect works well for past cases relevant now.", f:"tense", d:"27 Aug" },
+  { y:"a person took a leave and applied a sick leave",
+    n:"Someone took sick leave…",
+    p:"Avoid a leave in this context.", f:"article", d:"27 Aug" },
+  { y:"that was implying that he was sick",
+    n:"On paper, it suggested that he was genuinely sick.",
+    p:"Useful phrase: on paper.", f:"fixed", d:"27 Aug" },
+  { y:"he followed the policy",
+    n:"Technically, he complied with the policy.",
+    p:"Strong distinction: technically compliant, practically dishonest.", f:"structure", d:"27 Aug" },
+  { y:"how this policy can be abused or can be disregard",
+    n:"The policy clearly has loopholes and can be gamed.",
+    p:"Excellent phrase: game the system.", f:"fixed", d:"27 Aug" },
+  { y:"from the blanket perspective",
+    n:"Looking at the bigger picture…",
+    p:"Replace awkward abstraction with a common phrase.", f:"register", d:"27 Aug" },
+  { y:"remove this conundrum",
+    n:"remove that awkward tension",
+    p:"Conundrum is too formal here.", f:"word", d:"27 Aug" },
+  { y:"asking people the weird question on if they're realistic or not",
+    n:"avoid putting genuinely sick employees in the awkward position of having to prove it",
+    p:"State the human consequence directly.", f:"active", d:"27 Aug" },
+  { y:"if they are taking leave more than three days in a sequence",
+    n:"if they take more than three consecutive days of sick leave",
+    p:"More compact and grammatically natural.", f:"concise", d:"27 Aug" },
+  { y:"this isn't working in this current era and generation",
+    n:"This policy no longer fits how people expect workplaces to operate today.",
+    p:"Avoid vague current era/generation.", f:"register", d:"27 Aug" },
+  { y:"they believe companies should trust them",
+    n:"They expect their employer to trust them.",
+    p:"Stronger and more direct.", f:"active", d:"27 Aug" },
+  { y:"went on a vacation for a week, came back with a medical certificate",
+    n:"went on holiday, then returned with a medical certificate",
+    p:"Natural spoken phrasing.", f:"register", d:"27 Aug" },
+  { y:"that was rigged",
+    n:"That was clearly gaming the system.",
+    p:"Better business-language expression.", f:"fixed", d:"27 Aug" },
+  { y:"asking them for medical certificate when they were genuinely sick",
+    n:"asking genuinely sick employees for a medical certificate",
+    p:"Put the modifier next to the noun.", f:"structure", d:"27 Aug" },
+  { y:"would appear as a mistrust to employees",
+    n:"can make employees feel mistrusted",
+    p:"Much more natural than appear as mistrust.", f:"prep", d:"27 Aug" },
+  { y:"impact the morale and the trust",
+    n:"damage morale and trust",
+    p:"Strong verb: damage morale.", f:"word", d:"27 Aug" },
+  { y:"we can tighten the policy",
+    n:"we could raise the threshold",
+    p:"More precise when you mean changing 3 days to 6.", f:"active", d:"27 Aug" },
+  { y:"a genuine case where a person calling sick for six days",
+    n:"If someone is genuinely ill for six days, they're likely to have seen a doctor anyway.",
+    p:"Turn the policy logic into a simple conditional.", f:"structure", d:"27 Aug" },
+  { y:"at least we expect you and get the medical certificate",
+    n:"At that point, asking for a certificate becomes more reasonable.",
+    p:"State the principle instead of describing the process awkwardly.", f:"active", d:"27 Aug" },
+  { y:"audited at our end",
+    n:"properly documented for planning and audit purposes",
+    p:"More natural professional phrasing.", f:"fixed", d:"27 Aug" },
+];
+
+/* ═══ END DOJO DATA ═══ */
+/* ══════════════ storage ══════════════ */
+const Store = (() => {
+  const KEY = 'dojo.v1';
+  let mem = null;
+  const ws = typeof window !== 'undefined' && window.storage && window.storage.get;
+  return {
+    async load() {
+      if (mem) return mem;
+      try {
+        if (ws) { const r = await window.storage.get(KEY); mem = r ? JSON.parse(r.value) : {}; }
+        else { mem = JSON.parse(localStorage.getItem(KEY) || '{}'); }
+      } catch (e) { mem = {}; }
+      return mem;
+    },
+    async save(d) {
+      mem = d;
+      try {
+        if (ws) await window.storage.set(KEY, JSON.stringify(d));
+        else localStorage.setItem(KEY, JSON.stringify(d));
+      } catch (e) { }
+    }
+  };
+})();
+
+const BLANK = {
+  srs: {}, conf: {}, used: {}, mine: {}, fam: {}, streak: { last: null, n: 0 }, reps: 0,
+  custom: { lex: [], cor: [] },
+  set: { theme: 'auto', len: 12, tts: true, asr: true, voice: '' }
+};
+let S = JSON.parse(JSON.stringify(BLANK));
+const save = () => Store.save(S);
+
+/* ══════════════ helpers ══════════════ */
+const $ = id => document.getElementById(id);
+const app = () => $('app');
+const today = () => Math.floor(Date.now() / 864e5);
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+function hash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+const lexKey = x => 'L' + hash(x.p.toLowerCase());
+const corKey = x => 'C' + hash(x.n.toLowerCase());
+
+/* live datasets = built-in + anything imported later */
+let ALL_LEX = [], ALL_COR = [];
+function build() {
+  const seen = new Set();
+  ALL_LEX = [];
+  LEX.concat(S.custom.lex || []).forEach(x => {
+    const k = lexKey(x); if (seen.has(k)) return; seen.add(k); x._k = k; ALL_LEX.push(x);
+  });
+  ALL_COR = [];
+  CORR.concat(S.custom.cor || []).forEach(x => {
+    const k = corKey(x); if (seen.has(k)) return; seen.add(k); x._k = k;
+    if (!FAM[x.f]) x.f = 'word';
+    ALL_COR.push(x);
+  });
+}
+
+function toast(m) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = m;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2100);
+}
+
+/* ══════════════ spaced repetition ══════════════ */
+function due(k) { const r = S.srs[k]; return !r || r.d <= today(); }
+function isNew(k) { return !S.srs[k]; }
+function installed(k) { const r = S.srs[k]; return r && r.i >= 21; }
+function grade(k, g) {
+  const r = S.srs[k] || { i: 0, n: 0, lapse: 0 };
+  if (g === 0) { r.i = 0; r.n = 0; r.lapse = (r.lapse || 0) + 1; }
+  else if (g === 1) { r.i = r.i === 0 ? 1 : Math.min(Math.round(r.i * 2.3), 180); r.n++; }
+  else { r.i = r.i === 0 ? 4 : Math.min(Math.round(r.i * 3.4), 240); r.n++; }
+  r.d = today() + r.i;
+  S.srs[k] = r; S.reps++;
+}
+function famScore(f) {
+  const s = S.fam[f];
+  if (!s || !s.t) return null;
+  return Math.round(s.c / s.t * 100);
+}
+function noteFam(f, ok) {
+  const s = S.fam[f] || { t: 0, c: 0 };
+  s.t++; if (ok) s.c++;
+  S.fam[f] = s;
+}
+
+/* ══════════════ word diff (LCS) ══════════════ */
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+function tokens(s) { return String(s).trim().split(/\s+/).filter(Boolean); }
+
+function diff(a, b) {
+  const A = tokens(a), B = tokens(b);
+  const n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      L[i][j] = norm(A[i]) && norm(A[i]) === norm(B[j]) ? L[i + 1][j + 1] + 1
+        : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (norm(A[i]) && norm(A[i]) === norm(B[j])) { out.push({ t: '=', w: B[j] }); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) { out.push({ t: '-', w: A[i] }); i++; }
+    else { out.push({ t: '+', w: B[j] }); j++; }
+  }
+  while (i < n) out.push({ t: '-', w: A[i++] });
+  while (j < m) out.push({ t: '+', w: B[j++] });
+  return out;
+}
+function renderYou(d) {
+  return d.filter(x => x.t !== '+')
+    .map(x => x.t === '-' ? '<del>' + esc(x.w) + '</del>' : esc(x.w)).join(' ');
+}
+function renderNat(d) {
+  return d.filter(x => x.t !== '-')
+    .map(x => x.t === '+' ? '<ins>' + esc(x.w) + '</ins>' : esc(x.w)).join(' ');
+}
+function similarity(a, b) {
+  const A = tokens(a).map(norm).filter(Boolean), B = tokens(b).map(norm).filter(Boolean);
+  if (!A.length || !B.length) return 0;
+  let same = 0;
+  const pool = B.slice();
+  A.forEach(w => { const k = pool.indexOf(w); if (k > -1) { same++; pool.splice(k, 1); } });
+  return Math.round(same / Math.max(A.length, B.length) * 100);
+}
+function pairBlock(c, opts) {
+  const d = diff(c.y, c.n);
+  return `<div class="pair">
+    <div class="pl you">You said</div><div class="you-line">${renderYou(d)}</div>
+    <hr>
+    <div class="pl nat">Natural</div><div class="nat-line">${renderNat(d)}</div>
+    ${c.p ? `<div class="pnote">${esc(c.p)}</div>` : ''}
+    ${opts && opts.tag ? `<span class="ptag">${esc(FAM[c.f].name)} · ${esc(c.d || '')}</span>` : ''}
+  </div>`;
+}
+
+/* ══════════════ speech ══════════════ */
+const Speech = {
+  voices: [],
+  init() {
+    if (!('speechSynthesis' in window)) return;
+    const load = () => { Speech.voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); };
+    load(); speechSynthesis.onvoiceschanged = load;
+  },
+  pick() {
+    if (S.set.voice) { const v = Speech.voices.find(v => v.name === S.set.voice); if (v) return v; }
+    return Speech.voices.find(v => v.lang === 'en-GB') || Speech.voices.find(v => /en-GB|en-AU/.test(v.lang)) || Speech.voices[0];
+  },
+  say(text, rate) {
+    if (!('speechSynthesis' in window) || !S.set.tts) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/…/g, '...'));
+    const v = Speech.pick(); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = rate || 0.94; u.pitch = 1;
+    speechSynthesis.speak(u);
+  },
+  get canHear() {
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  },
+  listen(onResult, onEnd) {
+    const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) return null;
+    const r = new R();
+    r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 1; r.continuous = false;
+    r.onresult = e => onResult(e.results[0][0].transcript);
+    r.onerror = e => { onEnd && onEnd(e.error); };
+    r.onend = () => onEnd && onEnd(null);
+    try { r.start(); } catch (e) { return null; }
+    return r;
+  }
+};
+
+/* ══════════════ session engine ══════════════ */
+let SESSION = null;
+
+function pickKinds(item, type) {
+  const r = S.srs[item._k];
+  const reps = r ? r.n : 0;
+  if (type === 'cor') {
+    if (reps === 0) return 'spot';                       // recognise first
+    if (reps === 1 && corCloze(item)) return 'cloze';    // then supply the words
+    return 'fix';                                        // then produce the whole line
+  }
+  if (reps === 0) return 'cloze';
+  return 'cue';                                          // situation → phrase, the real skill
+}
+
+function buildSession(len, only) {
+  const cards = [];
+  const lexPool = ALL_LEX.map(x => ({ type: 'lex', item: x }));
+  const corPool = ALL_COR.map(x => ({ type: 'cor', item: x }));
+  const rank = a => {
+    const k = a.item._k, r = S.srs[k];
+    if (!r) return a.item.imp ? 0.5 : 1;       // new; just-imported rows come first
+    if (r.d <= today()) return 0 - (r.lapse || 0);  // due, hardest first
+    return 5;                                  // not due
+  };
+  let pool = only === 'lex' ? lexPool : only === 'cor' ? corPool : null;
+  if (pool) {
+    pool = pool.sort((a, b) => rank(a) - rank(b));
+    cards.push(...pool.slice(0, len));
+  } else {
+    const nLex = Math.max(3, Math.round(len * 0.3));
+    const a = lexPool.sort((x, y) => rank(x) - rank(y)).slice(0, nLex);
+    const b = corPool.sort((x, y) => rank(x) - rank(y)).slice(0, len - a.length);
+    cards.push(...a, ...b);
+  }
+  SESSION = {
+    cards: shuffle(cards).map(c => ({ ...c, kind: only === 'say' ? 'say' : pickKinds(c.item, c.type) })),
+    i: 0, right: 0, shown: false, picked: null, typed: '', heard: '', typing: false, rec: null
+  };
+}
+
+/* cloze helpers */
+function lexCloze(x) {
+  const core = x.p.replace(/[…\.\s]+$/, '').trim();
+  const idx = x.e.toLowerCase().indexOf(core.toLowerCase());
+  if (idx < 0) return null;
+  return { before: x.e.slice(0, idx), after: x.e.slice(idx + core.length), answer: core };
+}
+function corCloze(c) {
+  const d = diff(c.y, c.n);
+  const added = d.filter(t => t.t === '+').map(t => t.w);
+  if (!added.length) return null;
+  let html = '', hidden = 0;
+  d.filter(t => t.t !== '-').forEach(t => {
+    if (t.t === '+') { hidden++; html += ' <span class="blank"></span>'; }
+    else html += ' ' + esc(t.w);
+  });
+  return { html: html.trim(), answer: added.join(' '), count: hidden };
+}
+
+/* ══════════════ routing ══════════════ */
+let R = { v: 'today' };
+function go(v, arg) { R = { v, arg }; window.scrollTo(0, 0); render(); }
+
+const ICONS = {
+  today: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.4"/>',
+  lex: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v13H5.5A1.5 1.5 0 0 0 4 18.5z"/><path d="M4 18.5A1.5 1.5 0 0 0 5.5 20H19v-3"/><path d="M8 8h7M8 11h5"/>',
+  pat: '<path d="M4 8h11M4 8l3-3M4 8l3 3"/><path d="M20 16H9M20 16l-3-3M20 16l-3 3"/>',
+  stats: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+};
+function tabs() {
+  const n = dueCount();
+  const items = [['today', 'Today'], ['lex', 'Lexicon'], ['pat', 'Patterns'], ['stats', 'Stats'], ['more', 'More']];
+  $('tabs').innerHTML = items.map(([v, l]) => {
+    const on = R.v === v || (v === 'lex' && R.v === 'lexitem') || (v === 'pat' && R.v === 'patfam') ? ' on' : '';
+    const pip = v === 'today' && n ? `<i class="pip">${n > 99 ? '99+' : n}</i>` : '';
+    return `<button class="tab${on}" data-go="${v}"><svg viewBox="0 0 24 24">${ICONS[v]}</svg><span>${l}</span>${pip}</button>`;
+  }).join('');
+}
+
+const allItems = () => ALL_LEX.concat(ALL_COR);
+const dueCount = () => allItems().filter(x => due(x._k)).length;
+const installedCount = () => allItems().filter(x => installed(x._k)).length;
+const seenCount = () => allItems().filter(x => !isNew(x._k)).length;
+
+/* ══════════════ view: today ══════════════ */
+function todayPicks() {
+  return ALL_LEX
+    .map(x => ({ x, c: S.conf[x._k] || 2, u: (S.used[x._k] || { n: 0 }).n }))
+    .sort((a, b) => (a.u - b.u) || (a.c - b.c))
+    .slice(0, 3).map(o => o.x);
+}
+function vToday() {
+  const total = allItems().length, inst = installedCount(), d = dueCount();
+  const p = Math.round(inst / total * 100);
+  const C = 2 * Math.PI * 36;
+  const picks = todayPicks();
+  const usedToday = Object.values(S.used).filter(u => u.last === today()).length;
+  return `<div class="view">
+  <div class="top">
+    <div class="brand">Dojo · ${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+    <h1 class="big">${d ? `${d} to <em>drill</em>.` : 'Nothing due.<br>Go <em>use</em> them.'}</h1>
+  </div>
+
+  <div class="hero">
+    <div class="ring">
+      <svg width="84" height="84" viewBox="0 0 84 84">
+        <circle cx="42" cy="42" r="36" fill="none" stroke="var(--line)" stroke-width="6"/>
+        <circle cx="42" cy="42" r="36" fill="none" stroke="var(--nat)" stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${C - C * p / 100}"/>
+      </svg>
+      <div class="n">${p}<span>%</span></div>
+    </div>
+    <div class="hx">
+      <h2>${inst} of ${total} installed</h2>
+      <p>${inst === 0 ? 'Installed means you have recalled it correctly across three weeks of spacing. Start today.'
+      : `${seenCount()} seen at least once. Installed is the number you can trust to surface on its own.`}</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>${S.streak.n}</b><small>Day streak</small></div>
+    <div class="stat"><b>${S.reps}</b><small>Total reps</small></div>
+    <div class="stat"><b>${usedToday}</b><small>Used today</small></div>
+  </div>
+
+  <div class="eyebrow">Practice</div>
+  <button class="btn" data-start="mix">Start session · ${S.set.len} cards</button>
+  <div class="btnrow">
+    <button class="btn ghost sm" data-start="cor">Fix my lines</button>
+    <button class="btn ghost sm" data-start="lex">Phrase recall</button>
+  </div>
+  ${Speech.canHear ? `<div class="btnrow"><button class="btn ghost sm" data-start="say">Say it out loud · speech drill</button></div>` : ''}
+
+  <div class="eyebrow">Carry into today</div>
+  <p class="note" style="margin:-4px 0 12px">Three phrases to deliberately use before the day ends. Tap when you actually say one — that is what moves a phrase from known to available.</p>
+  ${picks.map(x => {
+    const u = S.used[x._k] || { n: 0 };
+    const done = u.last === today();
+    return `<div class="dep">
+      <div class="ph">${esc(x.p)}</div>
+      <div class="wh">${esc(x.u)}</div>
+      <div class="row">
+        <button class="mini${done ? ' on' : ''}" data-used="${x._k}">${done ? '✓ Used today' : 'I used it'}</button>
+        <button class="mini" data-say="${esc(x.e)}">Hear it</button>
+        <span class="used">${u.n} time${u.n === 1 ? '' : 's'}</span>
+      </div>
+    </div>`;
+  }).join('')}
+  </div>`;
+}
+
+/* ══════════════ view: session ══════════════ */
+function vSession() {
+  const s = SESSION;
+  if (!s) return vToday();
+  if (s.i >= s.cards.length) {
+    const acc = s.cards.length ? Math.round(s.right / s.cards.length * 100) : 0;
+    return `<div class="view">
+      <div class="top"><div class="brand">Session complete</div>
+      <h1 class="big">${s.right} of ${s.cards.length} <em>clean</em>.</h1>
+      <p class="sub">${acc >= 85 ? 'Strong. The spacing will stretch out and you will see these less often.'
+        : acc >= 55 ? 'Normal. The ones you missed come back sooner — that is the mechanism working.'
+          : 'Rough round. Go slower and say each answer out loud before revealing; silent reading does far less.'}</p></div>
+      <div class="eyebrow">Now the part that counts</div>
+      <p class="note" style="margin-bottom:14px">Pick one phrase from today and use it in a real conversation. Recall in a drill is practice; recall under pressure is the skill.</p>
+      <button class="btn" data-go="today">Back to today</button>
+      <div class="btnrow"><button class="btn ghost sm" data-start="mix">Another round</button></div>
+    </div>`;
+  }
+  const c = s.cards[s.i];
+  const bar = s.cards.map((_, k) =>
+    `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('');
+  const head = `<div class="prog">${bar}</div>
+    <div class="qkind"><span>${s.i + 1} / ${s.cards.length} · ${KINDNAME[c.kind]}</span>
+    <button data-quit="1">End</button></div>`;
+  return `<div class="view">${head}${CARD[c.kind](c, s)}</div>`;
+}
+const KINDNAME = { spot: 'Spot the natural one', cloze: 'Supply the missing words', fix: 'Rebuild the line', cue: 'Situation → phrase', say: 'Say it out loud' };
+
+const CARD = {
+  /* ---- pick the natural version (recognition, one tap) ---- */
+  spot(c, s) {
+    const it = c.item;
+    if (!s.opts) s.opts = shuffle([{ t: it.n, ok: true }, { t: it.y, ok: false }]);
+    return `<div class="cue"><div class="lab">Which one would you rather have said?</div>
+      <div class="txt small" style="color:var(--dim);font-size:14px">Both mean the same thing. One sounds like a native speaker.</div></div>
+      ${s.opts.map((o, i) => {
+      let cls = '';
+      if (s.picked !== null) cls = o.ok ? ' right' : (i === s.picked ? ' wrong' : '');
+      return `<button class="choice${cls}" ${s.picked !== null ? 'disabled' : ''} data-pick="${i}">${esc(o.t)}</button>`;
+    }).join('')}
+      ${s.picked !== null ? `
+        <div class="verdict ${s.opts[s.picked].ok ? 'ok' : 'no'}">${s.opts[s.picked].ok ? 'Correct' : 'That was your original'}</div>
+        ${pairBlock(it, { tag: true })}
+        <div class="btnrow"><button class="btn sm" data-say="${esc(it.n)}">Hear it</button>
+        <button class="btn sm" data-next="1">Next</button></div>` : ''}`;
+  },
+
+  /* ---- fill the words that changed ---- */
+  cloze(c, s) {
+    const it = c.item;
+    if (c.type === 'lex') {
+      const cz = lexCloze(it);
+      if (!cz) { return CARD.cue(c, s); }
+      if (!s.opts) {
+        const others = shuffle(ALL_LEX.filter(x => x._k !== it._k)).slice(0, 3).map(x => x.p.replace(/[…\.\s]+$/, ''));
+        s.opts = shuffle([cz.answer, ...others]).map(t => ({ t, ok: t === cz.answer }));
+      }
+      return `<div class="cue"><div class="lab">Complete the sentence</div>
+        <div class="txt">${esc(cz.before)}<span class="blank"></span>${esc(cz.after)}</div></div>
+        ${s.opts.map((o, i) => {
+        let cls = ''; if (s.picked !== null) cls = o.ok ? ' right' : (i === s.picked ? ' wrong' : '');
+        return `<button class="choice${cls}" ${s.picked !== null ? 'disabled' : ''} data-pick="${i}">${esc(o.t)}</button>`;
+      }).join('')}
+        ${s.picked !== null ? `<div class="verdict ${s.opts[s.picked].ok ? 'ok' : 'no'}">${s.opts[s.picked].ok ? 'Correct' : 'Not this one'}</div>
+          <div class="card"><div class="pl nat">Use when</div><div class="note">${esc(it.u)}</div></div>
+          <div class="btnrow"><button class="btn sm" data-say="${esc(it.e)}">Hear it</button>
+          <button class="btn sm" data-next="1">Next</button></div>` : ''}`;
+    }
+    const cz = corCloze(it);
+    if (!cz) return CARD.spot(c, s);
+    return `<div class="cue"><div class="lab">Fill the gaps — ${cz.count} word${cz.count === 1 ? '' : 's'}</div>
+      <div class="txt small">${cz.html}</div>
+      <div class="hint">You originally said: “${esc(it.y)}”</div></div>
+      ${!s.shown ? `<button class="btn" data-reveal="1">Reveal</button>` : `
+        <div class="verdict ok">The missing words: ${esc(cz.answer)}</div>
+        ${pairBlock(it, { tag: true })}
+        ${gradeRow(it.n)}`}`;
+  },
+
+  /* ---- produce the whole natural line ---- */
+  fix(c, s) {
+    const it = c.item;
+    return `<div class="cue"><div class="lab">You said this. Say the natural version out loud.</div>
+      <div class="txt small">${esc(it.y)}</div>
+      <div class="hint">${esc(FAM[it.f].name)} · say it before you reveal, even under your breath</div></div>
+      ${s.typing ? `<textarea class="answerbox" id="ans" placeholder="Type your version…">${esc(s.typed)}</textarea>` : ''}
+      ${!s.shown ? `<button class="btn" data-reveal="1">Reveal</button>
+        <div class="btnrow"><button class="btn ghost sm" data-typing="1">${s.typing ? 'Hide typing' : 'Type it instead'}</button>
+        ${Speech.canHear ? `<button class="btn ghost sm" data-mic="1">Speak it</button>` : ''}</div>
+        ${s.heard ? heardBox(s.heard, it.n) : ''}` : `
+        ${s.typed.trim() ? attemptBox(s.typed, it.n) : ''}
+        ${pairBlock(it, { tag: true })}
+        ${gradeRow(it.n)}`}`;
+  },
+
+  /* ---- the real skill: situation → phrase ---- */
+  cue(c, s) {
+    const it = c.item;
+    return `<div class="cue"><div class="lab">The moment</div>
+      <div class="txt">${esc(it.u)}</div>
+      <div class="hint">Function: ${esc(it.fn)} — what do you say?</div></div>
+      ${!s.shown ? `<button class="btn" data-reveal="1">Reveal the phrase</button>
+        ${Speech.canHear ? `<div class="btnrow"><button class="btn ghost sm" data-mic="1">Speak it</button></div>` : ''}
+        ${s.heard ? heardBox(s.heard, it.p) : ''}` : `
+        <div class="card"><div class="pl nat">The phrase</div>
+          <div class="nat-line" style="font-size:21px">${esc(it.p)}</div>
+          <hr><div class="pl you" style="color:var(--faint)">In context</div>
+          <div class="you-line">${esc(it.e)}</div></div>
+        ${gradeRow(it.e)}`}`;
+  },
+
+  /* ---- speech drill ---- */
+  say(c, s) {
+    const it = c.item;
+    const target = c.type === 'lex' ? it.e : it.n;
+    const sim = s.heard ? similarity(s.heard, target) : null;
+    return `<div class="cue"><div class="lab">Read it aloud, naturally</div>
+      <div class="txt small">${esc(target)}</div>
+      <div class="hint">Tap Listen first if you want the rhythm, then say it yourself.</div></div>
+      <div class="speakrow">
+        <button class="iconbtn" data-say="${esc(target)}"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>Listen</button>
+        <button class="iconbtn${s.rec ? ' rec' : ''}" data-mic="1"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>${s.rec ? 'Listening…' : 'Speak'}</button>
+      </div>
+      ${s.heard ? heardBox(s.heard, target) : ''}
+      ${sim !== null ? gradeRow(target) : ''}`;
+  }
+};
+
+function gradeRow() {
+  return `<div class="grade">
+    <button class="g0" data-grade="0">Missed it</button>
+    <button class="g1" data-grade="1">Got it</button>
+    <button class="g2" data-grade="2">Easy</button></div>
+    <p class="note" style="text-align:center;margin-top:9px">Missed it brings the card back today. Easy pushes it weeks out.</p>`;
+}
+function attemptBox(typed, target) {
+  const d = diff(typed, target);
+  const sim = similarity(typed, target);
+  return `<div class="pair"><div class="pl you">Your attempt · ${sim}% match</div>
+    <div class="you-line">${renderYou(d)}</div></div>`;
+}
+function heardBox(heard, target) {
+  const sim = similarity(heard, target);
+  return `<div class="heard">Heard: <b>${esc(heard)}</b><br>Match: <b>${sim}%</b>${sim >= 80 ? ' — close enough, the shape is right.' : sim >= 50 ? ' — most of it landed. Compare the wording above.' : ' — quite different, or the mic missed you. Try once more.'}</div>`;
+}
+
+/* ══════════════ view: lexicon ══════════════ */
+function vLex() {
+  const q = (S._q || '').toLowerCase();
+  const f = S._fn || '';
+  const fns = [...new Set(ALL_LEX.map(x => x.fn.split(' / ')[0]))].sort();
+  const list = ALL_LEX.filter(x =>
+    (!f || x.fn.startsWith(f)) &&
+    (!q || (x.p + ' ' + x.m + ' ' + x.u + ' ' + x.e).toLowerCase().includes(q)));
+  return `<div class="view">
+    <div class="top"><div class="brand">Surface lexicon</div>
+      <h1 class="big">${ALL_LEX.length} phrases to<br>have <em>ready</em>.</h1>
+      <p class="sub">Sorted by how little you have used them. Knowing a phrase is not the same as reaching for it mid-sentence.</p></div>
+    <input class="search" id="q" placeholder="Search phrases…" value="${esc(S._q || '')}">
+    <div class="chips"><button class="chip${f ? '' : ' sel'}" data-fn="">All</button>
+      ${fns.map(n => `<button class="chip${f === n ? ' sel' : ''}" data-fn="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    ${list.length ? list.sort((a, b) => ((S.used[a._k] || { n: 0 }).n - (S.used[b._k] || { n: 0 }).n)).map(x => {
+    const u = S.used[x._k] || { n: 0 }, cf = S.conf[x._k] || 2;
+    return `<button class="row-btn" data-lex="${x._k}">
+        <div class="row-head"><div class="t" style="font-family:var(--serif)">${esc(x.p)}</div>
+        <div class="count">${u.n}×</div></div>
+        <div class="d">${esc(x.m)}</div>
+        <div class="row-head" style="margin-top:9px">
+          <span class="pill">${esc(x.fn)}</span>
+          <span class="count">confidence ${cf}/5${installed(x._k) ? ' · installed' : ''}</span></div>
+      </button>`;
+  }).join('') : `<div class="empty"><div class="big">No match</div><p>Try a shorter word, or clear the function filter.</p></div>`}
+  </div>`;
+}
+
+function vLexItem(k) {
+  const x = ALL_LEX.find(i => i._k === k);
+  if (!x) return vLex();
+  const u = S.used[k] || { n: 0 }, cf = S.conf[k] || 2;
+  return `<div class="view">
+    <button class="back" data-go="lex">← Lexicon</button>
+    <span class="pill">${esc(x.fn)}</span>
+    <div class="phrase-big">${esc(x.p)}</div>
+    <div class="btnrow" style="margin-top:0">
+      <button class="btn ghost sm" data-say="${esc(x.e)}">Hear it in context</button>
+      <button class="btn sm" data-used="${k}">I used it${u.last === today() ? ' ✓' : ''}</button>
+    </div>
+    <dl class="kv">
+      <div><dt>What it does</dt><dd>${esc(x.m)}</dd></div>
+      <div><dt>Use when</dt><dd>${esc(x.u)}</dd></div>
+      <div><dt>In context</dt><dd class="ex">${esc(x.e)}</dd></div>
+      <div><dt>Times used in real conversation</dt><dd>${u.n}</dd></div>
+      <div><dt>Confidence</dt><dd><div class="stars">
+        ${[1, 2, 3, 4, 5].map(n => `<button class="${cf >= n ? 'on' : ''}" data-conf="${k}:${n}">${n}</button>`).join('')}
+      </div></dd></div>
+    </dl>
+    <div class="eyebrow">Your own line</div>
+    <p class="note" style="margin:-4px 0 10px">Write it using something real from your week. A phrase attached to your own context is recalled far more reliably than one attached to an example.</p>
+    <textarea class="answerbox" id="mine" placeholder="e.g. At the heart of it, this is not a tooling gap — it is an adoption gap.">${esc(S.mine[k] || '')}</textarea>
+  </div>`;
+}
+
+/* ══════════════ view: patterns ══════════════ */
+function vPat() {
+  const keys = Object.keys(FAM);
+  const counts = {}; keys.forEach(k => counts[k] = ALL_COR.filter(c => c.f === k).length);
+  const ordered = keys.sort((a, b) => counts[b] - counts[a]);
+  return `<div class="view">
+    <div class="top"><div class="brand">Your patterns</div>
+      <h1 class="big">${ALL_COR.length} refinements,<br>${ordered.length} <em>habits</em>.</h1>
+      <p class="sub">Your corrections are not random. They fall into a handful of repeating habits — fix the habit and dozens of future sentences fix themselves.</p></div>
+    ${ordered.map(k => {
+    const sc = famScore(k), n = counts[k];
+    return `<button class="row-btn" data-fam="${k}">
+        <div class="row-head"><div class="t">${esc(FAM[k].long)}</div><div class="count">${n}</div></div>
+        <div class="d">${esc(FAM[k].note)}</div>
+        ${sc !== null ? `<div class="bar"><i style="width:${sc}%;background:${sc < 60 ? 'var(--err)' : 'var(--nat)'}"></i></div>
+          <div class="count" style="margin-top:5px">${sc}% correct in drills</div>` : ''}
+      </button>`;
+  }).join('')}
+  </div>`;
+}
+function vPatFam(k) {
+  const list = ALL_COR.filter(c => c.f === k);
+  const q = (S._q2 || '').toLowerCase();
+  const shown = q ? list.filter(c => (c.y + ' ' + c.n + ' ' + c.p).toLowerCase().includes(q)) : list;
+  return `<div class="view">
+    <button class="back" data-go="pat">← Patterns</button>
+    <h1 class="big" style="font-size:25px">${esc(FAM[k].long)}</h1>
+    <p class="sub">${esc(FAM[k].note)}</p>
+    <input class="search" id="q2" style="margin-top:14px" placeholder="Search ${list.length} lines…" value="${esc(S._q2 || '')}">
+    <div class="eyebrow">${shown.length} line${shown.length === 1 ? '' : 's'}</div>
+    ${shown.map(c => pairBlock(c, { tag: true })).join('')
+    || `<div class="empty"><div class="big">No match</div><p>Try a different word.</p></div>`}
+    <div class="btnrow" style="margin-top:16px"><button class="btn" data-start="fam:${k}">Drill this pattern</button></div>
+  </div>`;
+}
+
+/* ══════════════ view: stats ══════════════ */
+function vStats() {
+  const total = allItems().length;
+  const inst = installedCount(), seen = seenCount();
+  const fams = Object.keys(FAM).map(k => ({ k, sc: famScore(k), n: ALL_COR.filter(c => c.f === k).length }))
+    .filter(f => f.sc !== null).sort((a, b) => a.sc - b.sc);
+  const leech = allItems().filter(x => (S.srs[x._k] || {}).lapse >= 3);
+  const srcs = {}; ALL_COR.forEach(c => srcs[c.d] = (srcs[c.d] || 0) + 1);
+  return `<div class="view">
+    <div class="top"><div class="brand">Progress</div>
+      <h1 class="big">What is actually<br><em>sticking</em>.</h1></div>
+    <div class="stats" style="margin-top:4px">
+      <div class="stat"><b>${inst}</b><small>Installed</small></div>
+      <div class="stat"><b>${seen - inst}</b><small>In progress</small></div>
+      <div class="stat"><b>${total - seen}</b><small>Untouched</small></div>
+    </div>
+
+    ${fams.length ? `<div class="eyebrow">Weakest habits first</div>
+      <p class="note" style="margin:-4px 0 14px">Accuracy on cards drawn from each family. The bottom two are where the next month of attention pays best.</p>
+      ${fams.map(f => `<div class="hbar${f.sc < 60 ? ' weak' : ''}">
+        <div class="lb"><span>${esc(FAM[f.k].long)}</span><b>${f.sc}% · ${f.n} lines</b></div>
+        <div class="tr"><i style="width:${f.sc}%"></i></div></div>`).join('')}`
+      : `<div class="eyebrow">Weakest habits</div>
+         <div class="empty"><div class="big">Nothing measured yet</div><p>Run a session or two and your recurring habits will rank themselves here.</p></div>`}
+
+    ${leech.length ? `<div class="eyebrow">Sticking points</div>
+      <p class="note" style="margin:-4px 0 12px">Missed three times or more. Read these slowly, out loud, twice.</p>
+      ${leech.slice(0, 6).map(x => x.n ? pairBlock(x, { tag: true })
+        : `<div class="pair"><div class="pl nat">Phrase</div><div class="nat-line">${esc(x.p)}</div>
+           <div class="pnote">${esc(x.u)}</div></div>`).join('')}` : ''}
+
+    <div class="eyebrow">Where the lines came from</div>
+    ${Object.entries(srcs).map(([d, n]) => `<div class="hbar">
+      <div class="lb"><span>${esc(d)}</span><b>${n} lines</b></div>
+      <div class="tr"><i style="width:${Math.round(n / Math.max(...Object.values(srcs)) * 100)}%"></i></div></div>`).join('')}
+  </div>`;
+}
+
+/* ══════════════ view: more ══════════════ */
+function vMore() {
+  const th = S.set.theme;
+  return `<div class="view">
+    <div class="top"><div class="brand">Settings</div>
+      <h1 class="big">Keep it <em>yours</em>.</h1></div>
+
+    <div class="eyebrow">Appearance</div>
+    <div class="chips">${['auto', 'light', 'dark'].map(t =>
+    `<button class="chip${th === t ? ' sel' : ''}" data-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
+
+    <div class="eyebrow">Session length</div>
+    <div class="chips">${[8, 12, 20, 30].map(n =>
+      `<button class="chip${S.set.len === n ? ' sel' : ''}" data-len="${n}">${n} cards</button>`).join('')}</div>
+
+    <div class="eyebrow">Speech</div>
+    <div class="chips">
+      <button class="chip${S.set.tts ? ' sel' : ''}" data-tts="1">Read aloud ${S.set.tts ? 'on' : 'off'}</button>
+      ${Speech.canHear ? `<button class="chip${S.set.asr ? ' sel' : ''}" data-asr="1">Microphone ${S.set.asr ? 'on' : 'off'}</button>`
+      : `<span class="pill">Microphone drills need Safari or Chrome</span>`}
+    </div>
+    ${Speech.voices.length ? `<select class="search" id="voice" style="margin-top:8px">
+      <option value="">Default voice (British English preferred)</option>
+      ${Speech.voices.map(v => `<option value="${esc(v.name)}"${S.set.voice === v.name ? ' selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}
+    </select>` : ''}
+
+    <div class="eyebrow">Add a new sheet</div>
+    <p class="note" style="margin:-4px 0 10px">In Google Sheets select the rows of a new tab, copy, and paste below. Three columns is treated as refinements (your line, natural version, pattern). Five or more is treated as lexicon rows. Headers are skipped, duplicates are ignored, and this survives future updates to the app.</p>
+    <textarea class="paste" id="paste" placeholder="Paste rows here…"></textarea>
+    <input class="search" id="plabel" style="margin-top:8px" placeholder="Label for this batch, e.g. 12 Sep">
+    <div class="btnrow"><button class="btn" data-import="1">Add to dojo</button></div>
+
+    <div class="eyebrow">Your data</div>
+    <div class="card">
+      <p class="note" style="margin:0 0 12px">${allItems().length} items · ${Object.keys(S.srs).length} scheduled · ${(S.custom.cor || []).length + (S.custom.lex || []).length} added by you. Everything is stored on this device only.</p>
+      <div class="btnrow" style="margin-top:0">
+        <button class="btn ghost sm" data-export="1">Copy backup</button>
+        <button class="btn ghost sm" data-reset="1">Reset progress</button>
+      </div>
+    </div>
+
+    <div class="eyebrow">Install</div>
+    <div class="card"><p class="note" style="margin:0">Open in Safari, tap Share, then Add to Home Screen. It gets an icon, launches full screen, and works offline. On Android use Chrome and choose Install app.</p></div>
+  </div>`;
+}
+
+/* ══════════════ import ══════════════ */
+const IMPORT_RULES = [
+  ['prep', /(preposition|not \w+ (on|in|at|to|for|with|upon|into)\b|\b(on|upon|into|to|for|with)\b,? (not|never)\b|work on, not|confined? to|put in effort|lies with|double down on|rush to|no “?in”? needed|expected of|taken care of by|open the door to|limit yourself to|think about|deep dive)/i],
+  ['article', /(article|a rapid pace|uncountable|no article)/i],
+  ['fixed', /(fixed (phrase|expression|structure)|useful (natural )?phrase|strong phrase|excellent (reusable )?phrase|reusable phrase|natural .{0,12}phrase|established expression|business-language|executive phrase)/i],
+  ['tense', /(present perfect|simple present|progressive|more faster|continuing duration)/i],
+  ['concise', /(compress|shorter|simpler|simplest|same thing twice|repeating the same|complete the thought|one strong verb|cleaner|compact|avoid repeating)/i],
+  ['active', /(active voice|lead with|state the (human )?(consequence|principle|insight)|punchy|more direct|specific)/i],
+  ['register', /(absolute language|grandiose|vague|abstraction|overly|too formal|dramatic)/i],
+  ['structure', /(parallel|both x and y|if x, then y|so x that y|adjective order|modifier|paired structure|conditional|structure)/i],
+  ['word', /(correct word|exactly the word|security term|too technical|strong verb|valid, but)/i]
+];
+function famFor(note) {
+  for (const [k, rx] of IMPORT_RULES) if (rx.test(note || '')) return k;
+  return 'word';
+}
+function doImport(text, label) {
+  const rows = text.split(/\r?\n/).map(r => r.split('\t')).filter(r => r.some(c => c && c.trim()));
+  if (!rows.length) return toast('Nothing to import');
+  const cleanCell = s => String(s || '').trim()
+    .replace(/[\u201C\u201D"]/g, '')          // smart and straight double quotes
+    .replace(/[\u2018\u2019]/g, "'")          // smart single quotes
+    .replace(/[\u2026]/g, '\u2026')
+    .replace(/\s+/g, ' ').trim();
+  let addedC = 0, addedL = 0;
+  const haveC = new Set(ALL_COR.map(c => c._k)), haveL = new Set(ALL_LEX.map(x => x._k));
+  rows.forEach(r => {
+    const cells = r.map(cleanCell);
+    const wide = cells.filter(Boolean).length >= 5;
+    if (wide) {
+      const off = /^batch/i.test(cells[0]) || cells.length > 5 ? 1 : 0;
+      const o = { p: cells[off], m: cells[off + 1], u: cells[off + 2], e: cells[off + 3], fn: cells[off + 4] || 'General' };
+      if (!o.p || /phrase\s*\/\s*idiom/i.test(o.p)) return;
+      const k = lexKey(o); if (haveL.has(k)) return; haveL.add(k);
+      S.custom.lex.push(o); addedL++;
+    } else {
+      const [y, n, p] = cells;
+      if (!y || !n) return;
+      if (/your sentence/i.test(y)) return;
+      const o = { y, n, p: p || '', f: famFor(p), d: label || 'Added', imp: today() };
+      const k = corKey(o); if (haveC.has(k)) return; haveC.add(k);
+      S.custom.cor.push(o); addedC++;
+    }
+  });
+  save(); build();
+  toast(addedC + addedL ? `Added ${addedC} refinement${addedC === 1 ? '' : 's'}${addedL ? ` and ${addedL} phrases` : ''}`
+    : 'Nothing new — those rows are already in');
+}
+
+/* ══════════════ theme ══════════════ */
+function applyTheme() {
+  const t = S.set.theme;
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  const dark = t === 'dark' || (t === 'auto' && !!(mq && mq.matches));
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', dark ? '#0C110F' : '#F1F3EF');
+}
+
+/* ══════════════ render ══════════════ */
+function render() {
+  const v = R.v;
+  app().innerHTML =
+    v === 'today' ? vToday() : v === 'session' ? vSession() :
+      v === 'lex' ? vLex() : v === 'lexitem' ? vLexItem(R.arg) :
+        v === 'pat' ? vPat() : v === 'patfam' ? vPatFam(R.arg) :
+          v === 'stats' ? vStats() : vMore();
+  tabs();
+
+  const keep = (id, key) => {
+    const el = $(id); if (!el) return;
+    el.oninput = () => {
+      const p = el.selectionStart; S[key] = el.value; render();
+      const e2 = $(id); if (e2) { e2.focus(); e2.setSelectionRange(p, p); }
+    };
+  };
+  keep('q', '_q'); keep('q2', '_q2');
+  const mine = $('mine'); if (mine) mine.oninput = () => { S.mine[R.arg] = mine.value; save(); };
+  const ans = $('ans'); if (ans) ans.oninput = () => { SESSION.typed = ans.value; };
+  const voice = $('voice'); if (voice) voice.onchange = () => {
+    S.set.voice = voice.value; save(); Speech.say('This is the voice you will hear.');
+  };
+}
+
+/* ══════════════ events ══════════════ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-start],[data-used],[data-say],[data-lex],[data-fam],[data-conf],[data-fn],[data-pick],[data-reveal],[data-grade],[data-next],[data-quit],[data-typing],[data-mic],[data-theme],[data-len],[data-tts],[data-asr],[data-import],[data-export],[data-reset]');
+  if (!t) return;
+  const d = t.dataset, s = SESSION;
+
+  if (d.go) { if (d.go !== 'session') SESSION = null; return go(d.go); }
+  if (d.lex) return go('lexitem', d.lex);
+  if (d.fam) return go('patfam', d.fam);
+  if (d.fn !== undefined) { S._fn = d.fn; return render(); }
+
+  if (d.say) { Speech.say(d.say); return; }
+
+  if (d.used) {
+    const u = S.used[d.used] || { n: 0 };
+    u.n++; u.last = today();
+    S.used[d.used] = u;
+    S.conf[d.used] = Math.min(5, (S.conf[d.used] || 2) + (u.n % 2 === 0 ? 1 : 0));
+    save(); toast('Logged. That is the rep that matters.');
+    return render();
+  }
+  if (d.conf) {
+    const [k, n] = d.conf.split(':'); S.conf[k] = +n; save(); return render();
+  }
+
+  if (d.start) {
+    const mode = d.start;
+    if (mode.startsWith('fam:')) {
+      const f = mode.slice(4);
+      const pool = ALL_COR.filter(c => c.f === f).map(x => ({ type: 'cor', item: x }));
+      SESSION = {
+        cards: shuffle(pool).slice(0, S.set.len).map(c => ({ ...c, kind: pickKinds(c.item, 'cor') })),
+        i: 0, right: 0, shown: false, picked: null, typed: '', heard: '', typing: false, rec: null
+      };
+    } else buildSession(S.set.len, mode === 'mix' ? null : mode);
+    return go('session');
+  }
+
+  if (d.quit) { SESSION = null; return go('today'); }
+
+  if (d.pick !== undefined && s) {
+    if (s.picked !== null) return;
+    s.picked = +d.pick;
+    const ok = s.opts[s.picked].ok;
+    const c = s.cards[s.i];
+    if (ok) s.right++;
+    if (c.type === 'cor') noteFam(c.item.f, ok);
+    grade(c.item._k, ok ? 1 : 0);
+    save(); return render();
+  }
+
+  if (d.reveal && s) { s.shown = true; return render(); }
+  if (d.typing && s) { s.typing = !s.typing; return render(); }
+
+  if (d.mic && s) {
+    if (s.rec) { try { s.rec.stop(); } catch (e) { } s.rec = null; return render(); }
+    if (!S.set.asr) return toast('Turn the microphone on in More');
+    s.heard = '';
+    s.rec = Speech.listen(txt => { s.heard = txt; }, err => {
+      s.rec = null;
+      if (err && err !== 'no-speech') toast('Microphone unavailable — check permissions');
+      render();
+    });
+    if (!s.rec) toast('Speech input is not available in this browser');
+    return render();
+  }
+
+  if (d.grade !== undefined && s) {
+    const g = +d.grade, c = s.cards[s.i];
+    if (g > 0) s.right++;
+    if (c.type === 'cor') noteFam(c.item.f, g > 0);
+    grade(c.item._k, g);
+    if (c.type === 'lex' && g === 2) S.conf[c.item._k] = Math.min(5, (S.conf[c.item._k] || 2) + 1);
+    save();
+    Object.assign(s, { i: s.i + 1, shown: false, picked: null, opts: null, typed: '', heard: '', typing: false, rec: null });
+    return render();
+  }
+  if (d.next && s) {
+    Object.assign(s, { i: s.i + 1, shown: false, picked: null, opts: null, typed: '', heard: '', typing: false, rec: null });
+    return render();
+  }
+
+  if (d.theme) { S.set.theme = d.theme; save(); applyTheme(); return render(); }
+  if (d.len) { S.set.len = +d.len; save(); return render(); }
+  if (d.tts) { S.set.tts = !S.set.tts; save(); return render(); }
+  if (d.asr) { S.set.asr = !S.set.asr; save(); return render(); }
+
+  if (d.import) {
+    const p = $('paste'), l = $('plabel');
+    doImport(p.value, (l.value || '').trim() || new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+    p.value = ''; l.value = '';
+    return render();
+  }
+  if (d.export) {
+    const blob = JSON.stringify(S);
+    (navigator.clipboard ? navigator.clipboard.writeText(blob) : Promise.reject())
+      .then(() => toast('Backup copied — paste it somewhere safe')).catch(() => toast('Could not access the clipboard'));
+    return;
+  }
+  if (d.reset) {
+    if (confirm('Reset all progress? Phrases you added stay; scheduling, confidence and usage counts are cleared.')) {
+      const custom = S.custom, set = S.set;
+      S = Object.assign(JSON.parse(JSON.stringify(BLANK)), { custom, set });
+      save(); build(); toast('Progress reset'); render();
+    }
+  }
+});
+
+/* ══════════════ boot ══════════════ */
+(async function () {
+  const saved = await Store.load();
+  S = Object.assign(JSON.parse(JSON.stringify(BLANK)), saved);
+  S.set = Object.assign({}, BLANK.set, saved.set || {});
+  S.custom = Object.assign({ lex: [], cor: [] }, saved.custom || {});
+  build();
+  Speech.init();
+  applyTheme();
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', applyTheme);
+  const t = today();
+  if (S.streak.last !== t) {
+    S.streak.n = S.streak.last === t - 1 ? S.streak.n + 1 : 1;
+    S.streak.last = t; save();
+  }
+  render();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => { });
+  }
+})();
+
+</script>
+</body>
+</html>
