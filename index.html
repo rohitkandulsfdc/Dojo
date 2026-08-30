@@ -1420,7 +1420,7 @@ function vMore() {
 
     <div class="eyebrow">Appearance</div>
     <div class="chips">${['auto', 'light', 'dark'].map(t =>
-    `<button class="chip${th === t ? ' sel' : ''}" data-theme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
+    `<button class="chip${th === t ? ' sel' : ''}" data-settheme="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div>
 
     <div class="eyebrow">Session length</div>
     <div class="chips">${[8, 12, 20, 30].map(n =>
@@ -1438,9 +1438,10 @@ function vMore() {
     </select>` : ''}
 
     <div class="eyebrow">Add a new sheet</div>
-    <p class="note" style="margin:-4px 0 10px">In Google Sheets select the rows of a new tab, copy, and paste below. Three columns is treated as refinements (your line, natural version, pattern). Five or more is treated as lexicon rows. Headers are skipped, duplicates are ignored, and this survives future updates to the app.</p>
+    <p class="note" style="margin:-4px 0 10px">In Google Sheets, select the rows of a new tab, copy, and paste below — the tabs between columns come across with it, so one spreadsheet row stays one row here. Three columns is read as refinements (your line, natural version, pattern); five or more as lexicon rows. Headers are skipped, duplicates ignored, and pasted rows survive future updates to this app. If a mobile clipboard flattens the columns, separate them with a | character instead.</p>
     <textarea class="paste" id="paste" placeholder="Paste rows here…"></textarea>
-    <input class="search" id="plabel" style="margin-top:8px" placeholder="Label for this batch, e.g. 12 Sep">
+    <div id="ppreview" class="note" style="margin-top:8px">Paste rows from Sheets and a preview of the columns will appear here.</div>
+    <input class="search" id="plabel" style="margin-top:10px" placeholder="Label for this batch, e.g. 12 Sep">
     <div class="btnrow"><button class="btn" data-import="1">Add to dojo</button></div>
 
     <div class="eyebrow">Your data</div>
@@ -1473,9 +1474,59 @@ function famFor(note) {
   for (const [k, rx] of IMPORT_RULES) if (rx.test(note || '')) return k;
   return 'word';
 }
+function splitCSV(line) {
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) { if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur); return out;
+}
+/* Sheets copies as tab-separated. Pipes and CSV are accepted as fallbacks
+   for when a mobile clipboard flattens the tabs. */
+function parseRows(text) {
+  return text.split(/\r?\n/).filter(l => l.trim()).map(l =>
+    l.includes('\t') ? l.split('\t') : l.includes('|') ? l.split('|') : splitCSV(l)
+  ).filter(r => r.some(c => c && c.trim()));
+}
+function pastePreview() {
+  const el = $('paste'), box = $('ppreview');
+  if (!el || !box) return;
+  const rows = parseRows(el.value);
+  if (!rows.length) {
+    box.innerHTML = 'Paste rows from Sheets and a preview of the columns will appear here.';
+    return;
+  }
+  const cols = Math.max(...rows.map(r => r.filter(c => c && c.trim()).length));
+  const isLex = cols >= 5;
+  const head = /your sentence|phrase\s*\/\s*idiom|^batch/i.test((rows[0][0] || '') + (rows[0][1] || ''));
+  const body = head ? rows.slice(1) : rows;
+  if (cols < 2) {
+    box.innerHTML = '<b style="color:var(--err)">No column breaks found.</b> ' + rows.length +
+      ' line' + (rows.length === 1 ? '' : 's') + ' came through as a single column. Copy the cells from the ' +
+      'spreadsheet rather than typing them, or separate the columns with a | character.';
+    return;
+  }
+  const r = body[0] || rows[0];
+  box.innerHTML = '<b>' + body.length + ' row' + (body.length === 1 ? '' : 's') + ' · ' + cols + ' columns</b> — ' +
+    (isLex ? 'will be added as lexicon phrases.' : 'will be added as refinements.') +
+    (head ? ' Header row detected and skipped.' : '') +
+    '<br><span style="color:var(--faint)">First row reads as — ' +
+    (isLex
+      ? 'phrase: ' + esc((r[cols > 5 ? 1 : 0] || '').slice(0, 60))
+      : 'you said: ' + esc((r[0] || '').slice(0, 48)) + ' · natural: ' + esc((r[1] || '').slice(0, 48))) +
+    '</span>';
+}
+
 function doImport(text, label) {
-  const rows = text.split(/\r?\n/).map(r => r.split('\t')).filter(r => r.some(c => c && c.trim()));
+  const rows = parseRows(text);
   if (!rows.length) return toast('Nothing to import');
+  if (Math.max(...rows.map(r => r.filter(c => c && c.trim()).length)) < 2) {
+    return toast('Those rows have no column breaks — see the note above');
+  }
   const cleanCell = s => String(s || '').trim()
     .replace(/[\u201C\u201D"]/g, '')          // smart and straight double quotes
     .replace(/[\u2018\u2019]/g, "'")          // smart single quotes
@@ -1536,6 +1587,8 @@ function render() {
   keep('q', '_q'); keep('q2', '_q2');
   const mine = $('mine'); if (mine) mine.oninput = () => { S.mine[R.arg] = mine.value; save(); };
   const ans = $('ans'); if (ans) ans.oninput = () => { SESSION.typed = ans.value; };
+  const paste = $('paste');
+  if (paste) { paste.oninput = pastePreview; paste.onpaste = () => setTimeout(pastePreview, 0); pastePreview(); }
   const voice = $('voice'); if (voice) voice.onchange = () => {
     S.set.voice = voice.value; save(); Speech.say('This is the voice you will hear.');
   };
@@ -1543,8 +1596,8 @@ function render() {
 
 /* ══════════════ events ══════════════ */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-start],[data-used],[data-say],[data-lex],[data-fam],[data-conf],[data-fn],[data-pick],[data-reveal],[data-grade],[data-next],[data-quit],[data-typing],[data-mic],[data-theme],[data-len],[data-tts],[data-asr],[data-import],[data-export],[data-reset]');
-  if (!t) return;
+  const t = e.target.closest('[data-go],[data-start],[data-used],[data-say],[data-lex],[data-fam],[data-conf],[data-fn],[data-pick],[data-reveal],[data-grade],[data-next],[data-quit],[data-typing],[data-mic],[data-settheme],[data-len],[data-tts],[data-asr],[data-import],[data-export],[data-reset]');
+  if (!t || t === document.documentElement || t === document.body) return;
   const d = t.dataset, s = SESSION;
 
   if (d.go) { if (d.go !== 'session') SESSION = null; return go(d.go); }
@@ -1623,7 +1676,7 @@ document.addEventListener('click', e => {
     return render();
   }
 
-  if (d.theme) { S.set.theme = d.theme; save(); applyTheme(); return render(); }
+  if (d.settheme) { S.set.theme = d.settheme; save(); applyTheme(); return render(); }
   if (d.len) { S.set.len = +d.len; save(); return render(); }
   if (d.tts) { S.set.tts = !S.set.tts; save(); return render(); }
   if (d.asr) { S.set.asr = !S.set.asr; save(); return render(); }

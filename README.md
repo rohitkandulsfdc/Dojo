@@ -20,6 +20,8 @@ On Android, Chrome → menu → **Install app**.
 
 **The easy way — no code.** In Google Sheets, select the rows of your new tab (headers included, it skips them), copy, then in the app go to **More → Add a new sheet**, paste, label it (e.g. `12 Sep`) and tap Add.
 
+A copy from Sheets carries an invisible tab between each column and a newline between each row, so one spreadsheet row stays one row here — it does not run together. A **live preview** under the box tells you what it parsed (`2 rows · 3 columns`) before you commit. If a mobile clipboard ever flattens the columns, the preview says so rather than importing nonsense; separate the columns with a `|` in that case. Comma-separated text with quoted cells also works.
+
 - 3 columns → treated as refinements: *your line · natural version · pattern to learn*
 - 5+ columns → treated as lexicon rows: *batch · phrase · meaning · use when · example · function*
 
